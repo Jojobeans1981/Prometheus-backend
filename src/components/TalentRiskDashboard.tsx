@@ -6,8 +6,7 @@ import {
 
 // --- API CONFIGURATION ---
 // Use Vercel serverless functions at /api
-const API_BASE_URL = '/api';
-
+const API_BASE_URL = 'https://hr-analytics-engine.onrender.com/api';
 // --- API SERVICE FUNCTIONS ---
 const apiService = {
     async getEmployees() {
@@ -163,6 +162,28 @@ const getSuggestions = (employee: any) => {
 
 // Main dashboard component
 const TalentRiskDashboard = () => {
+  console.log('��� Dashboard Component Loaded');
+  console.log('REACT_APP_API_URL:', process.env.REACT_APP_API_URL);
+  console.log('NODE_ENV:', process.env.NODE_ENV);
+  
+  // Debug: Log the exact URL being used
+  useEffect(() => {
+    const apiUrl = process.env.REACT_APP_API_URL || '';
+    console.log('��� Using API URL:', apiUrl);
+    
+    // Test connection immediately
+    fetch('https://hr-analytics-engine.onrender.com/api/health')
+      .then(res => {
+        console.log('Health check status:', res.status);
+        return res.text();
+      })
+      .then(text => {
+        console.log('Health check response:', text.substring(0, 100));
+      })
+      .catch(err => {
+        console.error('Health check failed:', err);
+      });
+  }, []);
   const [employees, setEmployees] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [connectionStatus, setConnectionStatus] = useState<'connected' | 'mock'>('mock');
