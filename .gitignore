@@ -45,3 +45,6 @@ temp/
 
 # Render specific
 .render.yaml
+.env
+node_modules/
+*.log
