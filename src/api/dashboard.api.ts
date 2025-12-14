@@ -1,4 +1,4 @@
-const API_BASE_URL = 'https://prometheus-talent-engine-production.up.railway.app/api';
+const API_BASE_URL = "https://hr-analytics-engine.onrender.com/api";
 
 export async function getDashboardMetrics() {
   const res = await fetch(`${API_BASE_URL}/risk/dashboard`, { 
